@@ -40,7 +40,7 @@ public class MooshroomMonstrosityEntity extends AbstractMonstrosityEntity {
 
 	@Override
 	protected List<? extends String> getSummonConfig() {
-		return DungeonsMobsConfig.Common.MOOSHROOM_MONSTROSITY_MOB_SUMMONS.get();
+		return DungeonsMobsConfig.MOOSHROOM_MONSTROSITY_MOB_SUMMONS.get();
 	}
 
 	@Override

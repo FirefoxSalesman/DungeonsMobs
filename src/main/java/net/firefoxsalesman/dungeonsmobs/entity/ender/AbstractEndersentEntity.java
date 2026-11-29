@@ -319,7 +319,7 @@ public class AbstractEndersentEntity extends VanillaEnderlingEntity implements K
 	class CreateWatchlingGoal extends AbstractSummonGoal<AbstractEndersentEntity> {
 
 		public CreateWatchlingGoal(AbstractEndersentEntity mob) {
-			super(mob, 10, 5, 8, DungeonsMobsConfig.Common.ENDERSENT_MOB_SUMMONS.get(),
+			super(mob, 10, 5, 8, DungeonsMobsConfig.ENDERSENT_MOB_SUMMONS.get(),
 					ModEntities.WATCHLING.get(), null, null, 2);
 		}
 

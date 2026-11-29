@@ -388,7 +388,7 @@ public class DrownedNecromancerEntity extends Drowned implements KeyframeEntity 
 
 	class LandSummonGoal extends AbstractSummonGoal<DrownedNecromancerEntity> {
 		public LandSummonGoal(DrownedNecromancerEntity mob) {
-			super(mob, 5, 2, 9, DungeonsMobsConfig.Common.DROWNED_NECROMANCER_MOB_SUMMONS.get(),
+			super(mob, 5, 2, 9, DungeonsMobsConfig.DROWNED_NECROMANCER_MOB_SUMMONS.get(),
 					EntityType.DROWNED, ModSoundEvents.NECROMANCER_PREPARE_SUMMON.get(),
 					ModSoundEvents.NECROMANCER_SUMMON.get(), 2);
 		}
@@ -638,7 +638,7 @@ public class DrownedNecromancerEntity extends Drowned implements KeyframeEntity 
 
 	class SummonGoal extends AbstractSummonGoal<DrownedNecromancerEntity> {
 		public SummonGoal(DrownedNecromancerEntity mob) {
-			super(mob, 6, 3, 7, DungeonsMobsConfig.Common.DROWNED_NECROMANCER_MOB_SUMMONS.get(),
+			super(mob, 6, 3, 7, DungeonsMobsConfig.DROWNED_NECROMANCER_MOB_SUMMONS.get(),
 					EntityType.DROWNED, ModSoundEvents.DROWNED_NECROMANCER_STRONG_ATTACK.get(),
 					ModSoundEvents.DROWNED_NECROMANCER_SUMMON.get(), 2);
 		}

@@ -1,38 +1,49 @@
 package net.firefoxsalesman.dungeonsmobs.entity.undead;
 
+import java.util.EnumSet;
+import java.util.Map;
+
+import javax.annotation.Nullable;
+
+import net.firefoxsalesman.dungeonslibs.attribute.AttributeRegistry;
+import net.firefoxsalesman.dungeonslibs.client.AnimationTimer;
+import net.firefoxsalesman.dungeonslibs.client.KeyframeEntity;
+import net.firefoxsalesman.dungeonslibs.summon.goals.AbstractSummonGoal;
+import net.firefoxsalesman.dungeonslibs.utils.PositionUtils;
 import net.firefoxsalesman.dungeonsmobs.ModSoundEvents;
 import net.firefoxsalesman.dungeonsmobs.config.DungeonsMobsConfig;
 import net.firefoxsalesman.dungeonsmobs.entity.ModEntities;
 import net.firefoxsalesman.dungeonsmobs.entity.SpawnEquipmentHelper;
 import net.firefoxsalesman.dungeonsmobs.entity.projectiles.NecromancerOrbEntity;
-import net.firefoxsalesman.dungeonslibs.summon.goals.AbstractSummonGoal;
 import net.firefoxsalesman.dungeonsmobs.goals.ApproachTargetGoal;
 import net.firefoxsalesman.dungeonsmobs.goals.LookAtTargetGoal;
-import net.firefoxsalesman.dungeonslibs.attribute.AttributeRegistry;
-import net.firefoxsalesman.dungeonslibs.client.AnimationTimer;
-import net.firefoxsalesman.dungeonslibs.client.KeyframeEntity;
 import net.firefoxsalesman.dungeonsmobs.mod.ModItems;
-import net.firefoxsalesman.dungeonslibs.utils.PositionUtils;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.AnimationState;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityDimensions;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobType;
+import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.WalkAnimationState;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.goal.*;
+import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.monster.Skeleton;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.Vec3;
-import javax.annotation.Nullable;
-import java.util.EnumSet;
-import java.util.Map;
 
 public class NecromancerEntity extends Skeleton implements KeyframeEntity {
 
@@ -202,7 +213,7 @@ public class NecromancerEntity extends Skeleton implements KeyframeEntity {
 
 	class SummonGoal extends AbstractSummonGoal<NecromancerEntity> {
 		public SummonGoal(NecromancerEntity mob) {
-			super(mob, 3, 1, 9, DungeonsMobsConfig.Common.NECROMANCER_MOB_SUMMONS.get(), EntityType.ZOMBIE,
+			super(mob, 3, 1, 9, DungeonsMobsConfig.NECROMANCER_MOB_SUMMONS.get(), EntityType.ZOMBIE,
 					ModSoundEvents.NECROMANCER_PREPARE_SUMMON.get(),
 					ModSoundEvents.NECROMANCER_SUMMON.get(), 2);
 		}

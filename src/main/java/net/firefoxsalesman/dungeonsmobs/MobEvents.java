@@ -105,7 +105,7 @@ public class MobEvents {
 	@SubscribeEvent
 	public static void onExplosionDetonate(ExplosionEvent.Detonate event) {
 		if (event.getExplosion().getExploder() instanceof IcyCreeperEntity) {
-			if (!DungeonsMobsConfig.COMMON.ENABLE_ICY_CREEPER_GRIEFING.get()) {
+			if (!DungeonsMobsConfig.ENABLE_ICY_CREEPER_GRIEFING.get()) {
 				event.getAffectedBlocks().clear();
 			}
 			List<Entity> entityList = event.getAffectedEntities();

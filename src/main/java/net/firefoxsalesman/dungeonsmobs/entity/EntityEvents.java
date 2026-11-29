@@ -71,7 +71,7 @@ public class EntityEvents {
 		if (event.getEntity() instanceof LivingEntity livingEntity) {
 			// Tougher Husks
 			if (livingEntity.getType().equals(HUSK)
-					&& DungeonsMobsConfig.COMMON.ENABLE_STRONGER_HUSKS.get()) {
+					&& DungeonsMobsConfig.ENABLE_STRONGER_HUSKS.get()) {
 				AttributeInstance attribute = livingEntity.getAttribute(Attributes.ARMOR);
 				if (attribute != null) {
 					attribute.setBaseValue(10.0D);
@@ -86,7 +86,7 @@ public class EntityEvents {
 				}
 			}
 			if (livingEntity.getType().equals(EntityType.MOOSHROOM)
-					&& DungeonsMobsConfig.COMMON.ENABLE_HOSTILE_MOOSHROOMS.get()
+					&& DungeonsMobsConfig.ENABLE_HOSTILE_MOOSHROOMS.get()
 					&& livingEntity instanceof MushroomCow mob) {
 				GoalUtils.removeGoal(mob.goalSelector, FloatGoal.class);
 				GoalUtils.removeGoal(mob.goalSelector, PanicGoal.class);

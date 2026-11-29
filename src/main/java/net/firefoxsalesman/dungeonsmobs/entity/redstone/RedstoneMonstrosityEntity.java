@@ -50,6 +50,6 @@ public class RedstoneMonstrosityEntity extends AbstractMonstrosityEntity {
 
 	@Override
 	protected List<? extends String> getSummonConfig() {
-		return DungeonsMobsConfig.Common.REDSTONE_MONSTROSITY_MOB_SUMMONS.get();
+		return DungeonsMobsConfig.REDSTONE_MONSTROSITY_MOB_SUMMONS.get();
 	}
 }

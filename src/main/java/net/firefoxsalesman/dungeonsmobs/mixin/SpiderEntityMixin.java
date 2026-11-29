@@ -69,7 +69,7 @@ public abstract class SpiderEntityMixin extends Monster implements IWebShooter {
 	@Override
 	protected void customServerAiStep() {
 		super.customServerAiStep();
-		if (DungeonsMobsConfig.COMMON.ENABLE_RANGED_SPIDERS.get() && getType() != EntityType.CAVE_SPIDER) {
+		if (DungeonsMobsConfig.ENABLE_RANGED_SPIDERS.get() && getType() != EntityType.CAVE_SPIDER) {
 			reassessAttackGoals();
 		}
 	}

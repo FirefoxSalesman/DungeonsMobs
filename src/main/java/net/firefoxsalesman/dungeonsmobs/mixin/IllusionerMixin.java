@@ -42,7 +42,7 @@ public class IllusionerMixin extends SpellcasterIllager {
 
 	@Inject(method = "performRangedAttack", at = @At("INVOKE"), cancellable = true)
 	public void shootFireworks(LivingEntity pTarget, float pDistanceFactor, CallbackInfo ci) {
-		if (DungeonsMobsConfig.COMMON.ENABLE_FIREWORK_ILLUSIONERS.get()) {
+		if (DungeonsMobsConfig.ENABLE_FIREWORK_ILLUSIONERS.get()) {
 			int explosionsByDifficulty = level().getCurrentDifficultyAt(blockPosition()).getDifficulty()
 					.getId();
 

@@ -25,7 +25,7 @@ public class RaidMixin {
 	@ModifyVariable(at = @At(value = "STORE", ordinal = 0), method = "spawnGroup")
 	private Raider spawnNextWave(Raider abstractRaiderEntity, BlockPos blockPos) {
 
-		if (!DungeonsMobsConfig.COMMON.ENABLE_BIOME_SPECIFIC_RAIDERS.get()) {
+		if (!DungeonsMobsConfig.ENABLE_BIOME_SPECIFIC_RAIDERS.get()) {
 			return abstractRaiderEntity;
 		}
 

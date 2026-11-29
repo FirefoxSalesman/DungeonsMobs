@@ -29,7 +29,7 @@ public enum BiomeSpecificRaider {
 	 * ILLUSIONER(
 	 * EntityType.ILLUSIONER,
 	 * EntityType.ILLUSIONER,
-	 * DungeonsMobsConfig.COMMON.ILLUSIONER_BIOME_TYPES.get())
+	 * DungeonsMobsConfig.ILLUSIONER_BIOME_TYPES.get())
 	 */;
 
 	private final EntityType<? extends Raider> entityType;

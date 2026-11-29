@@ -372,7 +372,7 @@ public class WildfireEntity extends Monster implements KeyframeEntity {
 	class SummonBlazesGoal extends AbstractSummonGoal<WildfireEntity> {
 
 		public SummonBlazesGoal(WildfireEntity mob) {
-			super(mob, 5, 2, 9, DungeonsMobsConfig.Common.WILDFIRE_MOB_SUMMONS.get(), EntityType.BLAZE,
+			super(mob, 5, 2, 9, DungeonsMobsConfig.WILDFIRE_MOB_SUMMONS.get(), EntityType.BLAZE,
 					ModSoundEvents.WILDFIRE_MOVE.get(), ModSoundEvents.NECROMANCER_SUMMON.get(), 1);
 			this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.JUMP, Goal.Flag.LOOK));
 		}

@@ -26,7 +26,7 @@ public class CustomZombieRenderer extends ZombieRenderer {
 
 	@Override
 	protected void scale(Zombie zombieEntity, PoseStack matrixStack, float v) {
-		if (zombieEntity instanceof Husk && DungeonsMobsConfig.COMMON.ENABLE_STRONGER_HUSKS.get()) {
+		if (zombieEntity instanceof Husk && DungeonsMobsConfig.ENABLE_STRONGER_HUSKS.get()) {
 			float scaleFactor = 1.2F;
 			matrixStack.scale(scaleFactor, scaleFactor, scaleFactor);
 		}
