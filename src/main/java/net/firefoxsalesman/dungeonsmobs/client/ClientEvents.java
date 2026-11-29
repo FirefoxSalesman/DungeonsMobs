@@ -70,7 +70,6 @@ import net.firefoxsalesman.dungeonsmobs.client.renderer.water.WavewhispererRende
 import net.firefoxsalesman.dungeonsmobs.entity.ModEntities;
 import net.firefoxsalesman.dungeonsmobs.items.shield.CustomISTER;
 import net.firefoxsalesman.dungeonsmobs.mod.ModBlocks;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
@@ -79,8 +78,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.DyeColor;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ModelEvent;
-import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
@@ -96,6 +93,11 @@ public class ClientEvents {
 		ClientRegistrar registrar = FragmentumClientRegistry.INSTANCE.registrar(DungeonsMobs.MOD_ID);
 		registerEntityRenderers(registrar);
 		ModModelLayers.registerLayerDefinitions(registrar);
+		registrar.registerTexturedParticleRenderer(ModParticleTypes.DUST.as(), DustParticle.Factory::new);
+		registrar.registerTexturedParticleRenderer(ModParticleTypes.CORRUPTED_MAGIC.as(),
+				CorruptedMagicParticle.Factory::new);
+		registrar.registerTexturedParticleRenderer(ModParticleTypes.CORRUPTED_DUST.as(),
+				CorruptedDustParticle.Factory::new);
 	}
 
 	private static void registerEntityRenderers(ClientRegistrar registrar) {
@@ -211,16 +213,6 @@ public class ClientEvents {
 
 		registrar.registerEntityRenderer(ModEntities.AREA_DAMAGE.as(), EmptyRenderer::new);
 
-	}
-
-	@SubscribeEvent(priority = EventPriority.LOWEST)
-	public static void onParticleFactory(RegisterParticleProvidersEvent event) {
-		Minecraft.getInstance().particleEngine.register(ModParticleTypes.DUST.get(),
-				DustParticle.Factory::new);
-		Minecraft.getInstance().particleEngine.register(ModParticleTypes.CORRUPTED_MAGIC.get(),
-				CorruptedMagicParticle.Factory::new);
-		Minecraft.getInstance().particleEngine.register(ModParticleTypes.CORRUPTED_DUST.get(),
-				CorruptedDustParticle.Factory::new);
 	}
 
 	@SubscribeEvent
