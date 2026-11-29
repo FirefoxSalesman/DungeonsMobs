@@ -1,12 +1,11 @@
 package net.firefoxsalesman.dungeonsmobs.client.models.geom;
 
-import static net.firefoxsalesman.dungeonsmobs.DungeonsMobs.MOD_ID;
-
+import dev.obscuria.fragmentum.api.client.ClientRegistrar;
 import net.firefoxsalesman.dungeonsmobs.client.models.FungusSackModel;
 import net.firefoxsalesman.dungeonsmobs.client.models.armor.VanguardShieldModel;
 import net.firefoxsalesman.dungeonsmobs.client.models.blaze.WildfireModel;
-import net.firefoxsalesman.dungeonsmobs.client.models.ender.EyeHolderEndersentModel;
 import net.firefoxsalesman.dungeonsmobs.client.models.ender.EndersentModel;
+import net.firefoxsalesman.dungeonsmobs.client.models.ender.EyeHolderEndersentModel;
 import net.firefoxsalesman.dungeonsmobs.client.models.illager.ArmoredPillagerModel;
 import net.firefoxsalesman.dungeonsmobs.client.models.illager.ArmoredVindicatorModel;
 import net.firefoxsalesman.dungeonsmobs.client.models.illager.GeomancerModel;
@@ -24,12 +23,7 @@ import net.firefoxsalesman.dungeonsmobs.client.models.undead.SkeletonVanguardMod
 import net.firefoxsalesman.dungeonsmobs.client.models.undead.SunkenSkeletonModel;
 import net.firefoxsalesman.dungeonsmobs.utils.GeneralHelper;
 import net.minecraft.client.model.geom.ModelLayerLocation;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.EntityRenderersEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;;
 
-@Mod.EventBusSubscriber(modid = MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class ModModelLayers {
 	public static ModelLayerLocation REDSTONE_CUBE = makeModelLayerLocation("redstone_cube_model");
 	public static ModelLayerLocation SUNKEN_SKELETON = makeModelLayerLocation("sunken_skeleton_model");
@@ -63,27 +57,26 @@ public class ModModelLayers {
 				"main");
 	}
 
-	@SubscribeEvent
-	public static void layerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
-		event.registerLayerDefinition(REDSTONE_CUBE, RedstoneCubeModel::createBodyLayer);
-		event.registerLayerDefinition(SUNKEN_SKELETON, SunkenSkeletonModel::createBodyLayer);
-		event.registerLayerDefinition(FUNGUS_SACK, FungusSackModel::createBackpackLayer);
-		event.registerLayerDefinition(SNARELING_GLOB, SnarelingGlobModel::createLayer);
-		event.registerLayerDefinition(BIPED_ILLAGER_MODEL, IllagerBipedModel::createBodyLayer);
-		event.registerLayerDefinition(VANGUARD_SHIELD, VanguardShieldModel::createLayer);
-		event.registerLayerDefinition(DROWNED_NECROMANCER_BODY, DrownedNecromancerModel::createBodyLayer);
-		event.registerLayerDefinition(NECROMANCER_BODY, NecromancerModel::createBodyLayer);
-		event.registerLayerDefinition(ARMORED_PILLAGER_BODY, ArmoredPillagerModel::createBodyLayer);
-		event.registerLayerDefinition(ARMORED_VINDICATOR_BODY, ArmoredVindicatorModel::createBodyLayer);
-		event.registerLayerDefinition(ROYAL_GUARD_BODY, RoyalGuardModel::createBodyLayer);
-		event.registerLayerDefinition(MOUNTAINEER_BODY, MountaineerModel::createBodyLayer);
-		event.registerLayerDefinition(GEOMANCER_BODY, GeomancerModel::createBodyLayer);
-		event.registerLayerDefinition(VINDICATOR_CHEF_BODY, VindicatorChefModel::createBodyLayer);
-		event.registerLayerDefinition(MAGE_BODY, MageModel::createBodyLayer);
-		event.registerLayerDefinition(ICEOLOGER_BODY, IceologerModel::createBodyLayer);
-		event.registerLayerDefinition(ENDERSENT_BODY, EndersentModel::createBodyLayer);
-		event.registerLayerDefinition(EYE_HOLDER_ENDERSENT_BODY, EyeHolderEndersentModel::createBodyLayer);
-		event.registerLayerDefinition(WILDFIRE_BODY, WildfireModel::createBodyLayer);
-		event.registerLayerDefinition(SKELETON_VANGUARD_BODY, SkeletonVanguardModel::createBodyLayer);
+	public static void registerLayerDefinitions(ClientRegistrar registrar) {
+		registrar.registerModelLayer(REDSTONE_CUBE, RedstoneCubeModel::createBodyLayer);
+		registrar.registerModelLayer(SUNKEN_SKELETON, SunkenSkeletonModel::createBodyLayer);
+		registrar.registerModelLayer(FUNGUS_SACK, FungusSackModel::createBackpackLayer);
+		registrar.registerModelLayer(SNARELING_GLOB, SnarelingGlobModel::createLayer);
+		registrar.registerModelLayer(BIPED_ILLAGER_MODEL, IllagerBipedModel::createBodyLayer);
+		registrar.registerModelLayer(VANGUARD_SHIELD, VanguardShieldModel::createLayer);
+		registrar.registerModelLayer(DROWNED_NECROMANCER_BODY, DrownedNecromancerModel::createBodyLayer);
+		registrar.registerModelLayer(NECROMANCER_BODY, NecromancerModel::createBodyLayer);
+		registrar.registerModelLayer(ARMORED_PILLAGER_BODY, ArmoredPillagerModel::createBodyLayer);
+		registrar.registerModelLayer(ARMORED_VINDICATOR_BODY, ArmoredVindicatorModel::createBodyLayer);
+		registrar.registerModelLayer(ROYAL_GUARD_BODY, RoyalGuardModel::createBodyLayer);
+		registrar.registerModelLayer(MOUNTAINEER_BODY, MountaineerModel::createBodyLayer);
+		registrar.registerModelLayer(GEOMANCER_BODY, GeomancerModel::createBodyLayer);
+		registrar.registerModelLayer(VINDICATOR_CHEF_BODY, VindicatorChefModel::createBodyLayer);
+		registrar.registerModelLayer(MAGE_BODY, MageModel::createBodyLayer);
+		registrar.registerModelLayer(ICEOLOGER_BODY, IceologerModel::createBodyLayer);
+		registrar.registerModelLayer(ENDERSENT_BODY, EndersentModel::createBodyLayer);
+		registrar.registerModelLayer(EYE_HOLDER_ENDERSENT_BODY, EyeHolderEndersentModel::createBodyLayer);
+		registrar.registerModelLayer(WILDFIRE_BODY, WildfireModel::createBodyLayer);
+		registrar.registerModelLayer(SKELETON_VANGUARD_BODY, SkeletonVanguardModel::createBodyLayer);
 	}
 }

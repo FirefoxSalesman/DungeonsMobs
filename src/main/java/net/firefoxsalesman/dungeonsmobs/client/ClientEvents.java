@@ -4,6 +4,7 @@ import dev.obscuria.fragmentum.api.client.ClientRegistrar;
 import dev.obscuria.fragmentum.api.client.FragmentumClientRegistry;
 import dev.obscuria.fragmentum.api.registry.Deferred;
 import net.firefoxsalesman.dungeonsmobs.DungeonsMobs;
+import net.firefoxsalesman.dungeonsmobs.client.models.geom.ModModelLayers;
 import net.firefoxsalesman.dungeonsmobs.client.models.illager.WindcallerModel;
 import net.firefoxsalesman.dungeonsmobs.client.particle.CorruptedDustParticle;
 import net.firefoxsalesman.dungeonsmobs.client.particle.CorruptedMagicParticle;
@@ -93,6 +94,11 @@ public class ClientEvents {
 
 	public static void init() {
 		ClientRegistrar registrar = FragmentumClientRegistry.INSTANCE.registrar(DungeonsMobs.MOD_ID);
+		registerEntityRenderers(registrar);
+		ModModelLayers.registerLayerDefinitions(registrar);
+	}
+
+	private static void registerEntityRenderers(ClientRegistrar registrar) {
 		registrar.registerEntityRenderer(ModEntities.JUNGLE_ZOMBIE.as(), CustomZombieRenderer::new);
 		registrar.registerEntityRenderer(ModEntities.FROZEN_ZOMBIE.as(), CustomZombieRenderer::new);
 		// To match Husk proportions found in MCD
@@ -204,6 +210,7 @@ public class ClientEvents {
 		registrar.registerEntityRenderer(ModEntities.GEOMANCER_BOMB.as(), GeomancerBombRenderer::new);
 
 		registrar.registerEntityRenderer(ModEntities.AREA_DAMAGE.as(), EmptyRenderer::new);
+
 	}
 
 	@SubscribeEvent(priority = EventPriority.LOWEST)
