@@ -13,6 +13,7 @@ import net.firefoxsalesman.dungeonslibs.client.ClientProxy;
 import net.firefoxsalesman.dungeonslibs.network.CommonProxy;
 import net.firefoxsalesman.dungeonslibs.utils.ModHelper;
 import net.firefoxsalesman.dungeonsmobs.capabilities.ModCapabilities;
+import net.firefoxsalesman.dungeonsmobs.client.ClientEvents;
 import net.firefoxsalesman.dungeonsmobs.client.ModItemModelProperties;
 import net.firefoxsalesman.dungeonsmobs.client.particle.ModParticleTypes;
 import net.firefoxsalesman.dungeonsmobs.config.DungeonsMobsConfig;
@@ -71,6 +72,7 @@ public class DungeonsMobs {
 		ModParticleTypes.init();
 
 		ModCapabilities.setupCapabilities();
+		ClientEvents.init();
 
 		ModHelper.ENCHANTWITHMOB.runIfLoaded(() -> () -> ModMobEnchants.register(modEventBus));
 		MinecraftForge.EVENT_BUS.register(this);

@@ -1,5 +1,8 @@
 package net.firefoxsalesman.dungeonsmobs.client;
 
+import dev.obscuria.fragmentum.api.client.ClientRegistrar;
+import dev.obscuria.fragmentum.api.client.FragmentumClientRegistry;
+import dev.obscuria.fragmentum.api.registry.Deferred;
 import net.firefoxsalesman.dungeonsmobs.DungeonsMobs;
 import net.firefoxsalesman.dungeonsmobs.client.models.illager.WindcallerModel;
 import net.firefoxsalesman.dungeonsmobs.client.particle.CorruptedDustParticle;
@@ -70,10 +73,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.core.Holder;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.DyeColor;
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
@@ -88,114 +91,119 @@ public class ClientEvents {
 		ItemBlockRenderTypes.setRenderLayer(ModBlocks.MAGIC_FIRE.get(), RenderType.cutout());
 	}
 
-	@SubscribeEvent
-	public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
-		event.registerEntityRenderer(ModEntities.JUNGLE_ZOMBIE.get(), CustomZombieRenderer::new);
-		event.registerEntityRenderer(ModEntities.FROZEN_ZOMBIE.get(), CustomZombieRenderer::new);
+	public static void init() {
+		ClientRegistrar registrar = FragmentumClientRegistry.INSTANCE.registrar(DungeonsMobs.MOD_ID);
+		registrar.registerEntityRenderer(ModEntities.JUNGLE_ZOMBIE.as(), CustomZombieRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.FROZEN_ZOMBIE.as(), CustomZombieRenderer::new);
 		// To match Husk proportions found in MCD
-		event.registerEntityRenderer(EntityType.HUSK, CustomZombieRenderer::new);
+		registrar.registerEntityRenderer(Deferred.Companion.create(() -> Holder.direct(EntityType.HUSK)).as(),
+				CustomZombieRenderer::new);
 
-		event.registerEntityRenderer(ModEntities.MOSSY_SKELETON.get(), CustomSkeletonRenderer::new);
-		event.registerEntityRenderer(ModEntities.NECROMANCER.get(), NecromancerRenderer::new);
-		event.registerEntityRenderer(ModEntities.SKELETON_VANGUARD.get(), SkeletonVanguardRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.MOSSY_SKELETON.as(), CustomSkeletonRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.NECROMANCER.as(), NecromancerRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.SKELETON_VANGUARD.as(), SkeletonVanguardRenderer::new);
 
-		event.registerEntityRenderer(ModEntities.ROYAL_GUARD.get(), RoyalGuardRenderer::new);
-		event.registerEntityRenderer(ModEntities.MOUNTAINEER.get(), MountaineerRenderer::new);
-		event.registerEntityRenderer(ModEntities.ARMORED_PILLAGER.get(),
+		registrar.registerEntityRenderer(ModEntities.ROYAL_GUARD.as(), RoyalGuardRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.MOUNTAINEER.as(), MountaineerRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.ARMORED_PILLAGER.as(),
 				ArmoredPillagerRenderer::new);
-		event.registerEntityRenderer(ModEntities.ARMORED_VINDICATOR.get(),
+		registrar.registerEntityRenderer(ModEntities.ARMORED_VINDICATOR.as(),
 				ArmoredVindicatorRenderer::new);
-		event.registerEntityRenderer(ModEntities.VINDICATOR_CHEF.get(), VindicatorChefRenderer::new);
-		event.registerEntityRenderer(ModEntities.ICEOLOGER.get(), IceologerRenderer::new);
-		event.registerEntityRenderer(ModEntities.GEOMANCER.get(), GeomancerRenderer::new);
-		event.registerEntityRenderer(ModEntities.MAGE.get(), MageRenderer::new);
-		event.registerEntityRenderer(ModEntities.MAGE_CLONE.get(), MageRenderer::new);
-		event.registerEntityRenderer(ModEntities.WINDCALLER.get(),
+		registrar.registerEntityRenderer(ModEntities.VINDICATOR_CHEF.as(), VindicatorChefRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.ICEOLOGER.as(), IceologerRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.GEOMANCER.as(), GeomancerRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.MAGE.as(), MageRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.MAGE_CLONE.as(), MageRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.WINDCALLER.as(),
 				manager -> new DefaultIllagerRenderer<>(manager, new WindcallerModel()));
 
-		event.registerEntityRenderer(ModEntities.REDSTONE_CUBE.get(), RedstoneCubeRenderer::new);
-		event.registerEntityRenderer(ModEntities.REDSTONE_GOLEM.get(), RedstoneGolemRenderer::new);
-		event.registerEntityRenderer(ModEntities.REDSTONE_MONSTROSITY.get(), RedstoneMonstrosityRenderer::new);
-		event.registerEntityRenderer(ModEntities.MOOSHROOM_MONSTROSITY.get(),
+		registrar.registerEntityRenderer(ModEntities.REDSTONE_CUBE.as(), RedstoneCubeRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.REDSTONE_GOLEM.as(), RedstoneGolemRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.REDSTONE_MONSTROSITY.as(),
+				RedstoneMonstrosityRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.MOOSHROOM_MONSTROSITY.as(),
 				MooshroomMonstrosityRenderer::new);
 
-		event.registerEntityRenderer(ModEntities.WHISPERER.get(), WhispererRenderer::new);
-		event.registerEntityRenderer(ModEntities.LEAPLEAF.get(), LeapleafRenderer::new);
-		event.registerEntityRenderer(ModEntities.POISON_QUILL_VINE.get(), PoisonQuillVineRenderer::new);
-		event.registerEntityRenderer(ModEntities.QUICK_GROWING_VINE.get(), QuickGrowingVineRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.WHISPERER.as(), WhispererRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.LEAPLEAF.as(), LeapleafRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.POISON_QUILL_VINE.as(), PoisonQuillVineRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.QUICK_GROWING_VINE.as(), QuickGrowingVineRenderer::new);
 
-		event.registerEntityRenderer(ModEntities.POISON_QUILL.get(), PoisonQuillRenderer::new);
-		event.registerEntityRenderer(ModEntities.MAGE_MISSILE.get(), MageMissileRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.POISON_QUILL.as(), PoisonQuillRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.MAGE_MISSILE.as(), MageMissileRenderer::new);
 
-		event.registerEntityRenderer(ModEntities.ICY_CREEPER.get(), IcyCreeperRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.ICY_CREEPER.as(), IcyCreeperRenderer::new);
 
-		event.registerEntityRenderer(ModEntities.WRAITH.get(), WraithRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.WRAITH.as(), WraithRenderer::new);
 
-		event.registerEntityRenderer(ModEntities.CONJURED_SLIME.get(), ConjuredSlimeRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.CONJURED_SLIME.as(), ConjuredSlimeRenderer::new);
 
-		event.registerEntityRenderer(ModEntities.SIMPLE_TRAP.get(), SimpleTrapRenderer::new);
-		event.registerEntityRenderer(ModEntities.KELP_TRAP.get(), KelpTrapRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.SIMPLE_TRAP.as(), SimpleTrapRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.KELP_TRAP.as(), KelpTrapRenderer::new);
 
-		event.registerEntityRenderer(ModEntities.WAVEWHISPERER.get(), WavewhispererRenderer::new);
-		event.registerEntityRenderer(ModEntities.POISON_ANEMONE.get(), PoisonAnemoneRenderer::new);
-		event.registerEntityRenderer(ModEntities.QUICK_GROWING_KELP.get(), QuickGrowingKelpRenderer::new);
-		event.registerEntityRenderer(ModEntities.DROWNED_NECROMANCER.get(), DrownedNecromancerRenderer::new);
-		event.registerEntityRenderer(ModEntities.SUNKEN_SKELETON.get(), SunkenSkeletonRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.WAVEWHISPERER.as(), WavewhispererRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.POISON_ANEMONE.as(), PoisonAnemoneRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.QUICK_GROWING_KELP.as(), QuickGrowingKelpRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.DROWNED_NECROMANCER.as(),
+				DrownedNecromancerRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.SUNKEN_SKELETON.as(), SunkenSkeletonRenderer::new);
 
-		event.registerEntityRenderer(ModEntities.SQUALL_GOLEM.get(), SquallGolemRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.SQUALL_GOLEM.as(), SquallGolemRenderer::new);
 
-		event.registerEntityRenderer(EntityType.PIGLIN,
+		registrar.registerEntityRenderer(Deferred.Companion.create(() -> Holder.direct(EntityType.PIGLIN)).as(),
 				manager -> new CustomPiglinRenderer(manager, ModelLayers.PIGLIN,
 						ModelLayers.PIGLIN_INNER_ARMOR, ModelLayers.PIGLIN_OUTER_ARMOR, false,
 						false));
-		event.registerEntityRenderer(EntityType.ZOMBIFIED_PIGLIN,
+		registrar.registerEntityRenderer(
+				Deferred.Companion.create(() -> Holder.direct(EntityType.ZOMBIFIED_PIGLIN)).as(),
 				manager -> new CustomPiglinRenderer(manager, ModelLayers.ZOMBIFIED_PIGLIN,
 						ModelLayers.ZOMBIFIED_PIGLIN_INNER_ARMOR,
 						ModelLayers.ZOMBIFIED_PIGLIN_OUTER_ARMOR, true, false));
-		event.registerEntityRenderer(ModEntities.FUNGUS_THROWER.get(),
+		registrar.registerEntityRenderer(ModEntities.FUNGUS_THROWER.as(),
 				manager -> new CustomPiglinRenderer(manager, ModelLayers.PIGLIN,
 						ModelLayers.PIGLIN_INNER_ARMOR, ModelLayers.PIGLIN_OUTER_ARMOR, false,
 						true));
-		event.registerEntityRenderer(ModEntities.ZOMBIFIED_FUNGUS_THROWER.get(),
+		registrar.registerEntityRenderer(ModEntities.ZOMBIFIED_FUNGUS_THROWER.as(),
 				manager -> new CustomPiglinRenderer(manager, ModelLayers.ZOMBIFIED_PIGLIN,
 						ModelLayers.ZOMBIFIED_PIGLIN_INNER_ARMOR,
 						ModelLayers.ZOMBIFIED_PIGLIN_OUTER_ARMOR, true, true));
 
-		event.registerEntityRenderer(ModEntities.NECROMANCER_ORB.get(), OrbProjectileRenderer::new);
-		event.registerEntityRenderer(ModEntities.DROWNED_NECROMANCER_ORB.get(),
+		registrar.registerEntityRenderer(ModEntities.NECROMANCER_ORB.as(), OrbProjectileRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.DROWNED_NECROMANCER_ORB.as(),
 				DrownedNecromancerOrbRenderer::new);
 
-		event.registerEntityRenderer(ModEntities.TRIDENT_STORM.get(), TridentStormRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.TRIDENT_STORM.as(), TridentStormRenderer::new);
 
-		event.registerEntityRenderer(ModEntities.ENDERSENT.get(), EndersentRenderer::new);
-		event.registerEntityRenderer(ModEntities.ENDERSENT_EYE_HOLDER.get(), EyeHolderEndersentRenderer::new);
-		event.registerEntityRenderer(ModEntities.BLASTLING.get(), BlastlingRenderer::new);
-		event.registerEntityRenderer(ModEntities.WATCHLING.get(), WatchlingRenderer::new);
-		event.registerEntityRenderer(ModEntities.SNARELING.get(), SnarelingRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.ENDERSENT.as(), EndersentRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.ENDERSENT_EYE_HOLDER.as(),
+				EyeHolderEndersentRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.BLASTLING.as(), BlastlingRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.WATCHLING.as(), WatchlingRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.SNARELING.as(), SnarelingRenderer::new);
 
-		event.registerEntityRenderer(ModEntities.WILDFIRE.get(), WildfireRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.WILDFIRE.as(), WildfireRenderer::new);
 
-		event.registerEntityRenderer(ModEntities.ICE_CLOUD.get(), IceCloudRenderer::new);
-		event.registerEntityRenderer(ModEntities.REDSTONE_MINE.get(), RedstoneMineRenderer::new);
-		event.registerEntityRenderer(ModEntities.REDSTONE_MONSTROSITY_PROJECTILE.get(),
+		registrar.registerEntityRenderer(ModEntities.ICE_CLOUD.as(), IceCloudRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.REDSTONE_MINE.as(), RedstoneMineRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.REDSTONE_MONSTROSITY_PROJECTILE.as(),
 				RedstoneMonstrosityProjectileRenderer::new);
-		event.registerEntityRenderer(ModEntities.MOOSHROOM_MONSTROSITY_PROJECTILE.get(),
+		registrar.registerEntityRenderer(ModEntities.MOOSHROOM_MONSTROSITY_PROJECTILE.as(),
 				MooshroomMonstrosityProjectileRenderer::new);
-		event.registerEntityRenderer(ModEntities.TORNADO.get(), WindcallerTornadoRenderer::new);
-		event.registerEntityRenderer(ModEntities.WINDCALLER_BLAST_PROJECTILE.get(), EmptyRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.TORNADO.as(), WindcallerTornadoRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.WINDCALLER_BLAST_PROJECTILE.as(), EmptyRenderer::new);
 
-		event.registerEntityRenderer(ModEntities.WRAITH_FIRE.get(), WraithFireRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.WRAITH_FIRE.as(), WraithFireRenderer::new);
 
-		event.registerEntityRenderer(ModEntities.BLASTLING_BULLET.get(),
+		registrar.registerEntityRenderer(ModEntities.BLASTLING_BULLET.as(),
 				(manager) -> new OrbProjectileRenderer(manager, 0xFFFF93F7, false));
-		event.registerEntityRenderer(ModEntities.SNARELING_GLOB.get(), SnarelingGlobRenderer::new);
-		event.registerEntityRenderer(ModEntities.SLIMEBALL.get(), SlimeballRenderer::new);
-		event.registerEntityRenderer(ModEntities.COBWEB_PROJECTILE.get(), CobwebProjectileRenderer::new);
-		event.registerEntityRenderer(ModEntities.BLUE_NETHERSHROOM.get(), BlueNethershroomRenderer::new);
-		event.registerEntityRenderer(ModEntities.GEOMANCER_WALL.get(), GeomancerWallRenderer::new);
-		event.registerEntityRenderer(ModEntities.GEOMANCER_BOMB.get(), GeomancerBombRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.SNARELING_GLOB.as(), SnarelingGlobRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.SLIMEBALL.as(), SlimeballRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.COBWEB_PROJECTILE.as(), CobwebProjectileRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.BLUE_NETHERSHROOM.as(), BlueNethershroomRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.GEOMANCER_WALL.as(), GeomancerWallRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.GEOMANCER_BOMB.as(), GeomancerBombRenderer::new);
 
-		event.registerEntityRenderer(ModEntities.AREA_DAMAGE.get(), EmptyRenderer::new);
+		registrar.registerEntityRenderer(ModEntities.AREA_DAMAGE.as(), EmptyRenderer::new);
 	}
 
 	@SubscribeEvent(priority = EventPriority.LOWEST)
